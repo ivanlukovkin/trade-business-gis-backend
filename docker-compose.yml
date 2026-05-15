@@ -1,0 +1,48 @@
+services:
+  db:
+    image: parjom/timescaledb-postgis:latest-pg16-postgis350
+    container_name: trade-business-gis-backend_db
+    environment:
+      POSTGRES_DB: trade_business_gis
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d trade_business_gis" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  migrate:
+    image: flyway/flyway:latest
+    container_name: database_migration_node
+    depends_on:
+      db:
+        condition: service_healthy
+    command: |
+      -url=jdbc:postgresql://db:5432/trade_business_gis
+      -user=postgres
+      -password=postgres 
+      -locations=filesystem:/flyway/sql 
+      -connectRetries=30 
+      migrate
+    volumes:
+      - ./migration:/flyway/sql
+    networks:
+      - app-network
+
+volumes:
+  postgis_data:
+    name: trade-business-gis_db-data
+
+networks:
+  app-network:
+    external: true
+    name: trade-business-gis_network
+    driver: bridge
