@@ -1,0 +1,92 @@
+[versions]
+postgresql = "42.7.11"
+spring = "4.1.0-M4"
+lombok = "1.18.46"
+slf4j = "2.0.16"
+spring-grpc = "1.0.3"
+io-grpc = "1.81.0"
+junit = "6.0.3"
+mockito = "5.23.0"
+javax = "1.3.1"
+jakarta-validation = "4.0.0-M1"
+jwt = "0.12.6"
+jakarta-servlet = "6.0.0"
+apache-commons = "3.20.0"
+jackson-databind = "2.21.3"
+hibernate = "7.2.6.Final"
+uberh3 = "4.4.0"
+jtscore = "1.20.0"
+openapi = "3.0.2"
+geojsonjackson = "3.0"
+toolsjacksoncore = "3.1.0"
+googlegson = "2.13.1"
+mapstruct = "1.6.3"
+lombokmapstruct = "0.2.0"
+
+[libraries]
+postgreSQL = {group="org.postgresql", name="postgresql", version.ref="postgresql"}
+h2 = {module="com.h2database:h2", version="2.4.240"}
+hibernate-core = {module="org.hibernate.orm:hibernate-core", version.ref="hibernate"}
+hibernate-spatial = {module="org.hibernate.orm:hibernate-spatial", version.ref="hibernate"}
+
+uberh3 = {module="com.uber:h3", version.ref="uberh3"}
+jtscore = {module="org.locationtech.jts:jts-core", version.ref="jtscore"}
+
+org-projectlombok-lombok = {module="org.projectlombok:lombok", version.ref="lombok"}
+
+openapi = {module="org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref="openapi"}
+
+geojsonjackson = {module="de.grundid.opendatalab:geojson-jackson", version.ref="geojsonjackson"}
+toolsjacksoncore = {module="tools.jackson.core:jackson-core", version.ref="toolsjacksoncore"}
+googlegson = {module="com.google.code.gson:gson", version.ref="googlegson"}
+
+mapstruct = {module="org.mapstruct:mapstruct", version.ref="mapstruct"}
+mapstructprocessor = {module="org.mapstruct:mapstruct-processor", version.ref="mapstruct"}
+lombokmapstruct = {module="org.projectlombok:lombok-mapstruct-binding", version.ref="lombokmapstruct"}
+
+slf4j-api = {module="org.slf4j:slf4j-api", version.ref="slf4j"}
+slf4j-simple = {module="org.slf4j:slf4j-simple", version.ref="slf4j"}
+
+starterDataJpa = {module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref="spring"}
+spring-boot-starter-test = {module = "org.springframework.boot:spring-boot-starter-test", version.ref="spring"}
+spring-webmvctest = {module="org.springframework.boot:spring-boot-starter-webmvc-test", version.ref="spring"}
+spring-autoconfiguretest = {module="org.springframework.boot:spring-boot-test-autoconfigure", version.ref="spring"}
+spring-bootstarter = {module = "org.springframework.boot:spring-boot-starter", version.ref="spring"}
+spring-boot-starter-security = {module="org.springframework.boot:spring-boot-starter-security", version.ref="spring"}
+spring-boot-starter-web = {module = "org.springframework.boot:spring-boot-starter-web", version.ref="spring"}
+spring-boot-starter-validation = {module = "org.springframework.boot:spring-boot-starter-validation", version.ref="spring"}
+grpcStarter = {module="org.springframework.grpc:spring-grpc-spring-boot-starter", version.ref="spring-grpc"}
+grpcServer = {module="org.springframework.grpc:spring-grpc-server-spring-boot-starter", version.ref="spring-grpc"}
+grpcClient = {module="org.springframework.grpc:spring-grpc-client-spring-boot-starter", version.ref="spring-grpc"}
+grpcDependencies = {module="org.springframework.grpc:spring-grpc-dependencies", version.ref="spring-grpc"}
+
+jakarta-servlet-api = {module="jakarta.servlet:jakarta.servlet-api", version.ref="jakarta-servlet"}
+
+apache-commons = {module="org.apache.commons:commons-lang3", version.ref="apache-commons"}
+
+io-grpc-stub = {module="io.grpc:grpc-stub", version.ref="io-grpc"}
+io-grpc-nettyshaded = {module="io.grpc:grpc-netty-shaded", version.ref = "io-grpc"}
+io-grpc-protobuf = {module="io.grpc:grpc-protobuf", version.ref = "io-grpc"}
+
+junit-jupiter-api = {module="org.junit.jupiter:junit-jupiter-api", version.ref = "junit"}
+junit-jupiter-platform-launcher = {module="org.junit.platform:junit-platform-launcher", version.ref = "junit"}
+junit-jupiter-engine = {module="org.junit.jupiter:junit-jupiter-engine", version.ref = "junit"}
+
+mockito-junit-jupiter = {module="org.mockito:mockito-junit-jupiter", version.ref = "mockito"}
+mockito-core = {module="org.mockito:mockito-core", version.ref = "mockito"}
+mockito-inline = {module="org.mockito:mockito-inline", version = "5.2.0"}
+
+javax-annotation-api = {module="javax.annotation:javax.annotation-api", version.ref = "javax"}
+
+jakarta-validation-api = {module="jakarta.validation:jakarta.validation-api", version.ref="jakarta-validation"}
+
+jackson-databind = {module="com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson-databind"}
+
+jjwt-api = {module="io.jsonwebtoken:jjwt-api", version.ref="jwt"}
+jjwt-jackson = {module="io.jsonwebtoken:jjwt-jackson", version.ref="jwt"}
+jjwt-impl = {module="io.jsonwebtoken:jjwt-impl", version.ref="jwt"}
+
+[plugins]
+io-spring-dependency-management = {id="io.spring.dependency-management", version="1.1.4"}
+org-springframework-boot = {id="org.springframework.boot", version="4.0.6"}
+googleprotobuf = {id="com.google.protobuf", version="0.9.5"}
