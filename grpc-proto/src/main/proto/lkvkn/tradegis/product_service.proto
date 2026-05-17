@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package lkvkn.tradegis;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/wrappers.proto";
+
+option java_package = "org.lkvkn.tradegis.proto.product";
+option java_outer_classname = "ProductServiceProto";
+option java_multiple_files = true;
+
+message ProductCategory {
+  int64 id = 1;
+  ProductCategory parent = 2;
+  map<string, string> located_names = 3;
+}
+
+message ProductResponse {
+  int64 id = 1;
+  map<string, string> located_names = 2;
+  map<string, string> descriptions = 3;
+  ProductCategory category = 4;
+  bool is_predefined = 5;
+}
+
+message AllProductsRequest {
+  repeated int64 ids = 1;
+}
+
+service ProductService {
+  rpc GetAll(google.protobuf.Empty) returns (stream ProductResponse);
+  rpc GetAllById(AllProductsRequest) returns (stream ProductResponse);
+  rpc GetById(google.protobuf.Int64Value) returns (ProductResponse);
+  rpc GetPredefined(google.protobuf.Empty) returns (stream ProductResponse);
+  rpc GetNotPredefined(google.protobuf.Empty) returns (stream ProductResponse);
+}
