@@ -1,0 +1,14 @@
+spring:
+
+  application:
+    name: user-service
+  profiles:
+    active: production
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  grpc:
+    server:
+      port: 19091
+    client:
+      product-channel:
+        address: localhost:19092
