@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package lkvkn.tradegis;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "lkvkn/tradegis/product_service.proto";
+
+option java_package = "org.lkvkn.tradegis.proto.user";
+option java_outer_classname = "UserServiceProto";
+option java_multiple_files = true;
+
+message UserResponse {
+  int64 id = 1;
+  string email = 2;
+  string username = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp updated_at = 5;
+  string role = 6;
+  string full_name = 7;
+}
+
+message UserRequest {
+  string username = 1;
+  string password = 2;
+  string email = 3;
+  string full_name = 4;
+}
+
+message UpdateRequest {
+  int64 id = 1;
+  UserRequest reference = 2;
+}
+
+message UserAuthDetailsResponse {
+  string username = 1;
+  string password = 2;
+}
+
+message UserAuthDetailsRequest {
+  string username = 1;
+}
+
+service UserService {
+  rpc FindById(google.protobuf.Int64Value) returns (UserResponse);
+  rpc FindByUsername(google.protobuf.StringValue) returns (UserResponse);
+  rpc GetAuthDetails(UserAuthDetailsRequest) returns (UserAuthDetailsResponse);
+  rpc Create(UserRequest) returns (UserResponse);
+  rpc Update(UpdateRequest) returns (UserResponse);
+  rpc GetProductsOfUser(UserAuthDetailsRequest) returns (stream ProductResponse);
+}
