@@ -26,9 +26,9 @@ services:
       db:
         condition: service_healthy
     command: |
-      -url=jdbc:postgresql://db:5432/trade_business_gis
-      -user=postgres
-      -password=postgres 
+      -url=jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+      -user=${DB_USER}
+      -password=${DB_PASS} 
       -locations=filesystem:/flyway/sql 
       -connectRetries=30 
       migrate
