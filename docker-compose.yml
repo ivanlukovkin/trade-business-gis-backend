@@ -19,6 +19,17 @@ services:
     networks:
       - app-network
 
+  plot-details-db:
+    image: parjom/timescaledb-postgis:latest-pg16-postgis350
+    container_name: trade-business-gis-plot-details-db
+    environment:
+      POSTGRES_DB: plot_details
+      POSTGRES_USER: plot_details
+      POSTGRES_PASSWORD: plot_details
+    ports:
+      - "15433:5432"
+    restart: unless-stopped
+
   migrate:
     image: flyway/flyway:latest
     container_name: database_migration_node
