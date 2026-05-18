@@ -22,9 +22,12 @@ services:
   migrate:
     image: flyway/flyway:latest
     container_name: database_migration_node
-    depends_on:
-      db:
-        condition: service_healthy
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     command: |
       -url=jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
       -user=${DB_USER}
