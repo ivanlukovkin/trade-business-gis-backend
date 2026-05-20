@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: metric-grpc-service
+  profiles:
+    active: production
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  grpc:
+    server:
+      port: 19095

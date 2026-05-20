@@ -1,0 +1,8 @@
+erDiagram
+    ref_metric[Метрика]
+    ref_adm_unit["Административный участок"]
+    ref_metric_grp["Категория метрик"]
+    ref_plot[Участок]
+
+    ref_metric }|--|{ ref_plot : "Характеризует"
+    ref_metric_grp |o--o{ ref_metric : "Содержит"

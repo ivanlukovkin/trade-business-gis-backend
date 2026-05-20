@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package com.iamlukovkin.tradebusinessgis.plotdetails.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.iamlukovkin.tradebusinessgis.plotdetails.grpc";
+option java_outer_classname = "PlotDetailsProto";
+
+import "google/protobuf/timestamp.proto";
+
+message GetPlotDetailsRequest {
+  int64 metric_id = 1;
+  repeated int64 plot_ids = 2;
+  google.protobuf.Timestamp target_date = 3;
+}
+
+message GetMeasurementDifferenceRequest {
+  int64 metric_id = 1;
+  repeated int64 plot_ids = 2;
+  google.protobuf.Timestamp start_date = 3;
+  google.protobuf.Timestamp end_date = 4;
+}
+
+message GetMeasurementsRequest {
+  repeated int64 metric_ids = 1;
+  repeated int64 plot_ids = 2;
+  google.protobuf.Timestamp reference_date = 3;
+}
+
+message GetAvailableDatesRequest {
+  repeated int64 metric_ids = 1;
+  repeated int64 plot_ids = 2;
+  int64 single_metric_id = 3;
+}
+
+message PlotDetailsResponse {
+  map<int64, double> measurement_by_plot = 1;
+}
+
+message MeasurementsResponse {
+  map<int64, double> measurement_by_metric = 1;
+}
+
+message DatesResponse {
+  repeated google.protobuf.Timestamp available_dates = 1;
+}
+
+service PlotDetailService {
+  rpc GetPlotMeasurements(GetPlotDetailsRequest) returns (PlotDetailsResponse);
+
+  rpc GetMeasurementDiff(GetMeasurementDifferenceRequest) returns (PlotDetailsResponse);
+
+  rpc GetSummarizedMeasurements(GetMeasurementsRequest) returns (MeasurementsResponse);
+
+  rpc GetAveragedMeasurements(GetMeasurementsRequest) returns (MeasurementsResponse);
+
+  rpc GetPercentileMeasurements(GetMeasurementsRequest) returns (MeasurementsResponse);
+
+  rpc GetAvailableDatesForMetrics(GetAvailableDatesRequest) returns (DatesResponse);
+
+  rpc GetAvailableDatesForMetric(GetAvailableDatesRequest) returns (DatesResponse);
+}

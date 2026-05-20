@@ -2,6 +2,9 @@ plugins {
     id("jacoco")
 }
 
+group = "com.github.iamlukovkin.tradebusinessgis"
+version = "2026.05.17"
+
 subprojects {
     repositories {
         mavenCentral()

@@ -1,0 +1,31 @@
+erDiagram
+    ref_service_user["Пользователь"]
+    doc_account["Счет на оплату"]
+    doc_order["Заказ клиента"]
+    doc_cheque["Чек"]
+    ref_subscription["Подписка"]
+    ref_product["Продукт"]
+    ref_product_cat["Категория продуктов"]
+    ref_metric["Метрика"]
+    ref_metric_cat["Категория метрик"]
+    ref_admin_unit["Административный участок"]
+    ref_map_fragment["Участок"]
+
+
+    ref_service_user ||--o{ doc_order : "Оформляет"
+    ref_service_user ||--|| ref_subscription : "Владеет"
+    doc_order }o--|{ ref_product : "Содержит"
+    ref_subscription }o--|{ ref_product : "Предоставляет доступ"
+    ref_subscription }o--|| ref_admin_unit : "Предоставляет доступ"
+    doc_order ||--o| doc_account : "Является основанием"
+    doc_account ||--o{ doc_cheque : "Оплачивается по"
+    doc_cheque }|--o| ref_subscription : "Активирует"
+
+    ref_product }o--o| ref_product_cat : "Относится к"
+    ref_product }o--|{ ref_metric_cat : "Включает"
+    ref_metric_cat |o--|{ ref_metric : "Содержит"
+
+    ref_map_fragment }o--o{ ref_admin_unit : "Является частью"
+
+    ref_metric }o--o{ ref_map_fragment : "Характеризует"
+    doc_order }o--|| ref_admin_unit : "Включает"

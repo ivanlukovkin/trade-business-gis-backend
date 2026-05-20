@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: user-rest-service
+  grpc:
+    client:
+      user-service:
+        address: static://localhost:19090

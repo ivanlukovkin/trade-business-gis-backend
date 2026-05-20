@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package com.github.iamlukovkin.tradebusinessgis.plot.api.grpc;
+
+import "com/github/iamlukovkin/tradebusinessgis/plot/api/presentation/plot_message.proto";
+
+option java_multiple_files = true;
+option java_package = "com.github.iamlukovkin.tradebusinessgis.plot.api.grpc";
+option java_outer_classname = "PlotServiceProto";
+
+message PlotByAdministrativeUnitRequest {
+  int64 administrative_unit_id = 1;
+}
+
+message DistinctPlotSizesResponse {
+  repeated int32 sizes = 1;
+}
+
+service PlotService {
+  rpc GetByAdministrativeUnit(PlotByAdministrativeUnitRequest)
+      returns (stream com.github.iamlukovkin.tradebusinessgis.plot.api.grpc.presentation.PlotMessage);
+  rpc FindPlotSizesOfAdministrativeUnit(PlotByAdministrativeUnitRequest)
+      returns (DistinctPlotSizesResponse);
+}

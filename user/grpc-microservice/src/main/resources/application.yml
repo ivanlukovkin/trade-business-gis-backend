@@ -1,0 +1,25 @@
+spring:
+  grpc:
+    client:
+      product-service:
+        address: localhost:19091
+    server:
+      port: 19090
+  application:
+    name: user-grpc-service
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        enable_lazy_load_no_trans: true
+    open-in-view: false
+logging:
+  level:
+    com.github.iamlukovkin.tradebusinessgis.user: DEBUG
+    org.springframework.grpc: DEBUG
+    io.grpc: DEBUG

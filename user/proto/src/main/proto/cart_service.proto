@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package com.github.iamlukovkin.tradebusinessgis.user.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.github.iamlukovkin.tradebusinessgis.user.grpc";
+option java_outer_classname = "CartServiceProto";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "product_service.proto";
+
+message CartItemResponse {
+  int64 product_id = 1;
+  int64 user_id = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp updated_at = 4;
+  com.github.iamlukovkin.tradebusinessgis.product.grpc.ProductReference product = 5;
+}
+
+message AddToCartRequest {
+  int64 user_id = 1;
+  int64 product_id = 2;
+}
+
+message RemoveFromCartRequest {
+  int64 user_id = 1;
+  int64 product_id = 2;
+}
+
+message GetCartRequest {
+  int64 user_id = 1;
+  string locale = 2;
+}
+
+message ClearCartRequest {
+  int64 user_id = 1;
+}
+
+message CartItemsResponse {
+  repeated CartItemResponse items = 1;
+  int64 total_items = 2;
+}
+
+service CartService {
+  rpc AddToCart(AddToCartRequest) returns (CartItemResponse);
+  rpc RemoveFromCart(RemoveFromCartRequest) returns (google.protobuf.Empty);
+  rpc GetCart(GetCartRequest) returns (stream CartItemResponse);
+  rpc ClearCart(ClearCartRequest) returns (google.protobuf.Empty);
+}

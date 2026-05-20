@@ -1,0 +1,125 @@
+syntax = "proto3";
+
+package com.github.iamlukovkin.tradebusinessgis.product.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.github.iamlukovkin.tradebusinessgis.product.grpc";
+option java_outer_classname = "ProductServiceProto";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+
+message ProductResponse {
+  int64 id = 1;
+  map<string, string> located_names = 2;
+  map<string, string> descriptions = 3;
+  int64 category_id = 4;
+  bool is_predefined = 5;
+}
+
+message ProductRequest {
+  int64 id = 1;
+  map<string, string> located_names = 2;
+  map<string, string> descriptions = 3;
+  int64 category_id = 4;
+  bool is_predefined = 5;
+}
+
+message GetProductRequest {
+  int64 id = 1;
+}
+
+message GetAllProductsRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message GetProductsByCategoryRequest {
+  int64 category_id = 1;
+}
+
+message GetProductsByPredefinedRequest {
+  bool predefined = 1;
+}
+
+message ProductsResponse {
+  repeated ProductResponse products = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 size = 4;
+}
+
+message DeleteProductRequest {
+  int64 id = 1;
+}
+
+message ProductCategoryResponse {
+  int64 id = 1;
+  map<string, string> located_names = 2;
+  optional int64 parent_id = 3;
+}
+
+message ProductCategoryRequest {
+  int64 id = 1;
+  map<string, string> located_names = 2;
+  optional int64 parent_id = 3;
+}
+
+message GetProductCategoryRequest {
+  int64 id = 1;
+}
+
+message GetAllProductCategoriesRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message GetChildrenCategoriesRequest {
+  int64 parent_id = 1;
+}
+
+message ProductCategoriesResponse {
+  repeated ProductCategoryResponse categories = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 size = 4;
+}
+
+message GetProductReferenceRequest {
+  int64 id = 1;
+  string locale = 2;
+}
+
+message ProductReference {
+  int64 id = 1;
+  map<string, string> located_names = 2;
+  map<string, string> descriptions = 3;
+  double price = 4;
+}
+
+message DeleteProductCategoryRequest {
+  int64 id = 1;
+}
+
+service ProductService {
+  rpc CreateProduct(ProductRequest) returns (ProductResponse);
+  rpc UpdateProduct(ProductRequest) returns (ProductResponse);
+  rpc DeleteProduct(DeleteProductRequest) returns (google.protobuf.Empty);
+  rpc GetProduct(GetProductRequest) returns (ProductResponse);
+  rpc GetAllProducts(GetAllProductsRequest) returns (ProductsResponse);
+  rpc GetProductsByCategory(GetProductsByCategoryRequest) returns (ProductsResponse);
+  rpc GetProductsByPredefined(GetProductsByPredefinedRequest) returns (ProductsResponse);
+  rpc GetProductCount(google.protobuf.Empty) returns (google.protobuf.Int64Value);
+  rpc GetProductReference(GetProductReferenceRequest) returns (ProductReference);
+}
+
+service ProductCategoryService {
+  rpc CreateCategory(ProductCategoryRequest) returns (ProductCategoryResponse);
+  rpc UpdateCategory(ProductCategoryRequest) returns (ProductCategoryResponse);
+  rpc DeleteCategory(DeleteProductCategoryRequest) returns (google.protobuf.Empty);
+  rpc GetCategory(GetProductCategoryRequest) returns (ProductCategoryResponse);
+  rpc GetAllCategories(GetAllProductCategoriesRequest) returns (ProductCategoriesResponse);
+  rpc GetChildrenCategories(GetChildrenCategoriesRequest) returns (ProductCategoriesResponse);
+  rpc GetCategoryCount(google.protobuf.Empty) returns (google.protobuf.Int64Value);
+}

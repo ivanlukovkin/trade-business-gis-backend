@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: plot-grpc-service
+  profiles:
+    active: production
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  grpc:
+    server:
+      port: 19094
+  jpa:
+    show-sql: true
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: validate
+    properties:
+      hibernate:
+        "[format_sql]": true
+        "[enable_lazy_load_no_trans]": true
+    open-in-view: false

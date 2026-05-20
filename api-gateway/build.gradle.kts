@@ -17,7 +17,7 @@ sourceSets {
     }
 }
 
-group = "org.lkvkn.tradegis"
+group = "com.github.iamlukovkin.tradebusinessgis"
 version = "2026.05"
 
 java {
@@ -37,6 +37,12 @@ repositories {
 }
 
 dependencies {
+    implementation(project(":plot:api-adapter-spring-web"))
+    implementation(project(":plot:proto"))
+
+    implementation(project(":metric:api-adapter-spring-web"))
+    implementation(project(":metric:proto"))
+
     implementation(project(":grpc-proto"))
     implementation(libs.grpcClient)
 

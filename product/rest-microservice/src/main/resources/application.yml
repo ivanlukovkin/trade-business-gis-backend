@@ -1,0 +1,26 @@
+server:
+  port: 18082
+
+spring:
+  grpc:
+    client:
+      product-service:
+        address: localhost:19091
+        negotiation-type: plaintext
+  application:
+    name: product-rest-service
+
+logging:
+  level:
+    com.github.iamlukovkin.tradebusinessgis.product: DEBUG
+    org.springframework.grpc: DEBUG
+    io.grpc: DEBUG
+
+springdoc:
+  api-docs:
+    path: /api/v2/api-docs/json
+    enabled: true
+  swagger-ui:
+    path: /api-docs/
+    disable-swagger-default-url: true
+    enabled: true

@@ -1,0 +1,8 @@
+spring:
+  grpc:
+    client:
+      plot-service:
+        address: localhost:19094
+
+server:
+  port: 19095

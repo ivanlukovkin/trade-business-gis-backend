@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package com.github.iamlukovkin.tradebusinessgis.metric.api.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.github.iamlukovkin.tradebusinessgis.metric.api.grpc";
+option java_outer_classname = "MetricServiceProto";
+
+message FindMetricRequest {
+  int64 id = 1;
+}
+
+message FindMetricsByCategoryRequest {
+  int64 category_id = 1;
+}
+
+message FindCategoriesByProductRequest {
+  int64 product_id = 1;
+}
+
+message MetricResponse {
+  int64 id = 1;
+  string aggregation_type = 2;
+  string code = 3;
+  map<string, string> located_names = 4;
+}
+
+message MetricCategoryResponse {
+  int64 id = 1;
+  map<string, string> located_names = 2;
+  int64 parent_id = 3;
+}
+
+service MetricService {
+  rpc FindById(FindMetricRequest) returns (MetricResponse);
+  rpc FindByCategory(FindMetricsByCategoryRequest) returns (stream MetricResponse);
+}
+
+service MetricCategoryService {
+  rpc GetCategoriesOfProduct(FindCategoriesByProductRequest) returns (stream MetricCategoryResponse);
+}

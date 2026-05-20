@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package com.github.iamlukovkin.tradebusinessgis.user.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.github.iamlukovkin.tradebusinessgis.user.grpc";
+option java_outer_classname = "UserServiceProto";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+enum UserRole {
+  ROLE_USER = 0;
+  ROLE_ADMIN = 1;
+}
+
+message UserResponse {
+  int64 id = 1;
+  string email = 2;
+  string username = 3;
+  string full_name = 4;
+  UserRole role = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message UserRequest {
+  int64 id = 1;
+  string email = 2;
+  string username = 3;
+  string password = 4;
+  string full_name = 5;
+  UserRole role = 6;
+}
+
+message GetUserRequest {
+  int64 id = 1;
+}
+
+message GetUserByEmailRequest {
+  string email = 1;
+}
+
+message GetUserByUsernameRequest {
+  string username = 1;
+}
+
+message GetAllUsersRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message UsersResponse {
+  repeated UserResponse users = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 size = 4;
+}
+
+message DeleteUserRequest {
+  int64 id = 1;
+}
+
+message ExistsRequest {
+  string email = 1;
+  string username = 2;
+}
+
+message ExistsResponse {
+  bool email_exists = 1;
+  bool username_exists = 2;
+}
+
+message CountResponse {
+  int64 count = 1;
+}
+
+service UserService {
+  rpc CreateUser(UserRequest) returns (UserResponse);
+  rpc UpdateUser(UserRequest) returns (UserResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (google.protobuf.Empty);
+  rpc GetUser(GetUserRequest) returns (UserResponse);
+  rpc GetUserByEmail(GetUserByEmailRequest) returns (UserResponse);
+  rpc GetUserByUsername(GetUserByUsernameRequest) returns (UserResponse);
+  rpc GetAllUsers(GetAllUsersRequest) returns (UsersResponse);
+  rpc CheckExists(ExistsRequest) returns (ExistsResponse);
+  rpc GetCount(google.protobuf.Empty) returns (CountResponse);
+}
